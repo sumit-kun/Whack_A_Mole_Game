@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whack-a-Mole · Garden Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="moon" aria-hidden="true"></div>
+  <span class="firefly" aria-hidden="true" style="left:12%;top:28%"></span>
+  <span class="firefly" aria-hidden="true" style="left:28%;top:62%;animation-delay:-2s"></span>
+  <span class="firefly" aria-hidden="true" style="left:74%;top:70%;animation-delay:-4s"></span>
+  <span class="firefly" aria-hidden="true" style="left:88%;top:40%;animation-delay:-6s"></span>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#b9f08a">
+          <ellipse cx="12" cy="15.5" rx="4.6" ry="3.9"/>
+          <ellipse cx="6" cy="10.5" rx="2" ry="2.7"/>
+          <ellipse cx="10" cy="6.5" rx="2" ry="2.7"/>
+          <ellipse cx="14.2" cy="6.5" rx="2" ry="2.7"/>
+          <ellipse cx="18" cy="10.5" rx="2" ry="2.7"/>
+        </svg>
+      </div>
+      <div>
+        <h1>WHACK-A-MOLE</h1>
+        <small>GARDEN ARCADE · HOLE NO. 09</small>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="pill"><span class="dot"></span>BEST <b id="bestTop">0</b></div>
+      <button class="icon-btn js-sound" aria-label="Toggle sound" title="Sound (M)">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="subbar" aria-label="Game options">
+    <div class="subbar-left">
+      <div class="modes" role="group" aria-label="Difficulty">
+        <button class="mode-btn" data-mode="easy" aria-pressed="false">Easy</button>
+        <button class="mode-btn" data-mode="medium" aria-pressed="true">Medium</button>
+        <button class="mode-btn" data-mode="hard" aria-pressed="false">Hard</button>
+      </div>
+      <span class="tagline">60-second round</span>
+    </div>
+    <span class="tagline">Keep the streak alive</span>
+  </nav>
+
+  <section class="hud" aria-label="Scoreboard">
+    <div class="hud-main">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#b9f08a">
+          <ellipse cx="12" cy="15.5" rx="4.6" ry="3.9"/>
+          <ellipse cx="6" cy="10.5" rx="2" ry="2.7"/>
+          <ellipse cx="10" cy="6.5" rx="2" ry="2.7"/>
+          <ellipse cx="14.2" cy="6.5" rx="2" ry="2.7"/>
+          <ellipse cx="18" cy="10.5" rx="2" ry="2.7"/>
+        </svg>
+      </div>
+      <div>
+        <span class="stat-label">Score</span>
+        <div class="score-row">
+          <span id="score" class="score-num">0</span>
+          <span class="streak-badge">STREAK <b id="streak">0</b></span>
+        </div>
+        <div class="combo">
+          <div class="combo-dots" id="comboDots"><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="combo-text" id="comboText">COMBO 0/5 · +25</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-box" id="timerBox">
+      <div class="timer-head">
+        <span class="stat-label">Time left</span>
+        <span id="timeText" class="timer-val">0:59</span>
+      </div>
+      <div class="bar" id="timeBar"><span id="timeFill"></span></div>
+    </div>
+
+    <div class="hud-right">
+      <div class="best-box">
+        <span class="stat-label">Best</span>
+        <div class="val" id="best">0</div>
+        <small id="paceLabel">Medium pace</small>
+      </div>
+      <div class="hud-buttons">
+        <button class="round-btn js-sound" aria-label="Toggle sound" title="Sound (M)">
+          <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg>
+        </button>
+        <button class="round-btn primary js-pause" aria-label="Pause or start" title="Pause (P / Space)">
+          <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="field-wrap" id="fieldWrap">
+    <div class="plate" id="plate"><span class="led"></span>MOLE FIELD · NO. 09<span class="led"></span></div>
+    <div class="frame">
+      <div class="field" id="field" role="group" aria-label="Mole holes"></div>
+    </div>
+
+    <div class="overlay show" id="overlay">
+      <div class="ov-card" role="dialog" aria-live="polite">
+        <h2 id="ovTitle">Ready to whack?</h2>
+        <p id="ovText"></p>
+        <div class="ov-stats" id="ovStats" hidden></div>
+        <button class="btn" id="ovBtn">Start round</button>
+        <p class="keys">Keys: 1–9 whack · Space start/pause · P pause · M mute</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="legend" aria-label="Mole types">
+    <div class="legend-item"><span class="thumb" data-legend="garden"></span><div><strong>Garden mole</strong><em>● +10</em></div></div>
+    <div class="legend-item"><span class="thumb" data-legend="golden"></span><div><strong>Golden mole</strong><em>● +30</em></div></div>
+    <div class="legend-item star"><span class="thumb" data-legend="star"></span><div><strong>Star mole</strong><em>★ +50 · +1s</em></div></div>
+  </section>
+
+  <ul class="log" id="log" aria-live="polite"></ul>
+  <footer class="foot">© MOLE & CO. GARDEN ARCADE · 60 SECONDS · MIND THE FLOWERS</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
